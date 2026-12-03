@@ -1,5 +1,25 @@
 # TASKS — Plan de Implementación SDD v3.1 (Multi-INT)
 
+> **Addendum v3.2 (2026-12-03):** ejecución aditiva de la plataforma 3.2. La
+> máquina de estados de esta iteración vive en [`.factory/TASKS.md`](.factory/TASKS.md)
+> y la especificación en [`SPEC-05-V3.2-PLATFORM.md`](SPEC-05-V3.2-PLATFORM.md).
+
+| Bloque v3.2 | Estado | Evidencia |
+| :--- | :--- | :--- |
+| Evidence Vault (hash chain/manifiestos) | Hecho | `tests/v32/test_evidence_vault.py` |
+| DIRECTOR_CELL (estados/scheduler/DLQ) | Hecho | `tests/v32/test_mission_orchestrator.py` |
+| Source Intelligence | Hecho | `tests/v32/test_source_intelligence.py` |
+| Fusión + Almirantazgo | Hecho | `tests/v32/test_multiint_correlation.py` |
+| Entity Resolution v4 | Hecho | `tests/v32/test_entity_resolution_v4.py` |
+| SIGINT restringido | Hecho | `tests/v32/test_sigint.py` |
+| AI Orchestrator + guardrails | Hecho | `tests/v32/test_ai_orchestrator.py` |
+| Hybrid RAG / GraphRAG | Hecho | `tests/v32/test_rag.py` |
+| Gobierno TLP/PII/retención | Hecho | `tests/v32/test_governance.py` |
+| Informes + STIX/ATT&CK/GeoJSON | Hecho | `tests/v32/test_reporting.py`, `test_interop.py` |
+| API v3.2 + RBAC + contrato | Hecho (sello provisional) | `tests/v32/test_api_v32.py`, `audit_sdd.py` |
+| Command Center (12 vistas) | Hecho; E2E en CI | `npm test`, `npm run build` |
+| Dual-write/cutover PostgreSQL | **Bloqueado** | `SPEC-GAP-001`; requiere aprobación |
+
 > **Estado: EN EJECUCIÓN v3.1 (2026-10-26).**
 > Este archivo es el plan de tareas; **no** es código ni autorización implícita.
 > Baseline: `main` post-Hito 1 · Fecha: 2026-10-26 · Autor: Agente 0 (Gobernanza SDD).

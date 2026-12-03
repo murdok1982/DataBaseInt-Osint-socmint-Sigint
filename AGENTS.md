@@ -45,6 +45,21 @@ cualquier archivo, lee y cumple:
 | **Agente 4 — Frontend** | `apps/frontend/**` |
 | **Agente 5 — Agentes** | `apps/agents/**`, `apps/informant-agent/**` |
 
+### Zonas v3.2 (aditivas, 2026-12-03)
+
+| Agente | Zona |
+|---|---|
+| **Orquestador v3.2** | `.factory/**`, `docs/**`, `SECURITY.md`, `PRIVACY.md`, `specs/SPEC-05-V3.2-PLATFORM.md` |
+| **Mission/Source/Fusion/ER** | `apps/backend/app/services/{missions,sources,fusion,entity_resolution}/**` |
+| **SIGINT/Governance** | `apps/backend/app/services/{sigint,governance}/**` |
+| **AI/RAG/Reporting/Interop** | `apps/backend/app/services/{ai,rag,reporting,interop,performance}/**` |
+| **API v3.2** | `apps/backend/app/api/{v32_gateway.py,v1/v32.py}`, `app/core/rbac.py` |
+| **Frontend Command Center** | `apps/frontend/src/{app, components/command, components/ui}/**` |
+| **Evidencia v3.2** | `apps/backend/app/services/evidence_vault/**`, `apps/backend/tests/v32/**` |
+
+`contracts/openapi.yaml` v3.2.0 está sellado **provisionalmente**; cualquier
+cambio exige re-sello y aprobación humana. No se autoriza cutover ni despliegue.
+
 `/specs/**` y `/contracts/**` sellados: solo el Orquestador + humano.
 
 ## Estado del Hito 1

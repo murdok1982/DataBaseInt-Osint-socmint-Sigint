@@ -1,5 +1,13 @@
 # SPEC.md — Plataforma de Inteligencia Multi-Agente de Nivel Institucional (v3.0)
 
+> **Addendum v3.2 (2026-12-03):** la plataforma evoluciona a **OSINT NEXUS 3.2**
+> con los módulos de misión, fuentes, fusión multi-INT, Entity Resolution v4,
+> SIGINT restringido, orquestador IA, RAG híbrido, gobierno de datos, informes,
+> interoperabilidad y Command Center. La especificación aditiva está en
+> [`specs/SPEC-05-V3.2-PLATFORM.md`](specs/SPEC-05-V3.2-PLATFORM.md) y el estado
+> de ejecución en [`.factory/`](.factory). Los contratos v3.2.0 son **provisionales**
+> y no autorizan despliegue ni cutover sin ratificación humana.
+
 > **Fase 1 SDD · Especificación técnica ejecutable · Estado: APROBADA — 2026-10-23**
 > Proyecto: OSINT Nexus Platform · Baseline: v2.2.0 (`main` @ `e90ac34`)
 > Fecha: **2026-10-23** · Autor: Arquitecto SDD (Agente 0) · Aprobador: usuario
