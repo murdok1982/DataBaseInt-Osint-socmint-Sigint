@@ -8,7 +8,7 @@
 [![Contratos](https://img.shields.io/badge/contratos-v3.2.0%20provisional-0e7490?style=flat-square)](contracts/SEAL.md)
 [![Auditoría](https://img.shields.io/badge/auditor%C3%ADa%20SDD-15%2F15-16a34a?style=flat-square)](docs/audit/SDD_CONSISTENCY.md)
 [![Backend](https://img.shields.io/badge/backend-592%20tests-16a34a?style=flat-square)](apps/backend)
-[![Frontend](https://img.shields.io/badge/frontend-81%20tests-16a34a?style=flat-square)](apps/frontend)
+[![Frontend](https://img.shields.io/badge/frontend-81%2B11%20tests-16a34a?style=flat-square)](apps/frontend)
 [![Informant](https://img.shields.io/badge/informant--agent-36%20tests-16a34a?style=flat-square)](apps/informant-agent)
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.165.1-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
