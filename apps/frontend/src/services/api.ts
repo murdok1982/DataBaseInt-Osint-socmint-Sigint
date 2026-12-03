@@ -66,7 +66,161 @@ export type ProposalStatus = NonNullable<Proposal["status"]>;
 export type Evidence = Schemas["Evidence"];
 export type EvidenceVerification = Schemas["EvidenceVerification"];
 
-/* Enums derivados (para listas de UI y validaciones). */
+/* v3.2 — DIRECTOR_CELL, fuentes, fusión, SIGINT, RAG, informes y vault.
+ * Tipos provisionales (aditivos sobre OpenAPI v3.2.0); el backend es la
+ * autoridad y los tests de contrato verifican las rutas. */
+export type MissionState = "DRAFT" | "APPROVED" | "ACTIVE" | "PAUSED" | "COMPLETED" | "CANCELLED" | "ARCHIVED";
+export type Tlp = "TLP:CLEAR" | "TLP:GREEN" | "TLP:AMBER" | "TLP:AMBER+STRICT" | "TLP:RED";
+export type Discipline = "OSINT" | "SOCMINT" | "SIGINT" | "HUMINT" | "TECHINT" | "FININT" | "GEOINT" | "MIXED";
+
+export interface MissionHistoryEntry {
+  from: MissionState;
+  to: MissionState;
+  actor: string;
+  reason: string;
+  at: string;
+}
+export interface MissionSummary {
+  mission_id: string;
+  name: string;
+  purpose: string;
+  legal_basis: string;
+  created_by: string;
+  tlp: Tlp;
+  state: MissionState;
+  priority: number;
+  created_at: string;
+  updated_at: string;
+  pir: string[];
+  eei: string[];
+  history: MissionHistoryEntry[];
+}
+export interface MissionList { missions: MissionSummary[]; count: number }
+export interface MissionTaskSummary {
+  task_id: string;
+  mission_id: string;
+  name: string;
+  state: string;
+  priority: number;
+  attempts: number;
+  max_attempts: number;
+  timeout_s: number;
+  idempotency_key: string | null;
+  available_at: string;
+  last_error: string | null;
+  result: unknown;
+}
+export interface MissionTaskList { tasks: MissionTaskSummary[]; count: number }
+export interface MissionAuditEvent { at: string; action: string; mission_id: string; actor: string; detail: string }
+export interface MissionAuditList { events: MissionAuditEvent[]; count: number }
+
+export interface SourceQualitySummary {
+  source_id: string;
+  score: { total: number; reliability: number; freshness: number; availability: number; coverage: number; bias: number; independence: number; weights: Record<string, number> };
+  warnings: string[];
+  age_days: number;
+  stale: boolean;
+  available: boolean;
+}
+export interface IndependenceSummary {
+  independent_count: number;
+  total_references: number;
+  duplicate_references: number;
+  republication_ratio: number;
+  warnings: string[];
+  clusters: Array<{ cluster_id: string; source_ids: string[]; report_ids: string[]; reason: string }>;
+}
+export interface SourceEvaluationResponse { sources: SourceQualitySummary[]; independence: IndependenceSummary; disclaimer: string }
+export interface SourceListResponse { sources: Array<{ source_id: string; name: string; category: string; reliability: string; independence_key: string; available: boolean; last_validated_at: string }>; count: number }
+
+export interface CorrelationCandidate {
+  correlation_id: string;
+  status: "CANDIDATE";
+  disciplines: Discipline[];
+  supporting_evidence: string[];
+  contradicting_evidence: string[];
+  temporal_window: Record<string, unknown>;
+  spatial_precision: Record<string, unknown>;
+  confidence: null;
+  explanation: string;
+  requires_human_review: true;
+  observations: string[];
+  match_basis: string[];
+  tlp: Tlp;
+  overlap_score: number;
+}
+export interface CorrelationResponse { candidates: CorrelationCandidate[]; count: number; disclaimer: string }
+
+export interface SigintEventSummary {
+  event_id: string;
+  sensor_id: string;
+  observable_type: string;
+  observed_at: string;
+  mission_id: string;
+  purpose: string;
+  tlp: Tlp;
+  masked_value: string;
+  token: string;
+  precision_m: number | null;
+  point: { lat: number; lon: number } | null;
+  evidence_id: string;
+  retention_days: number;
+  position_is_approximate: true;
+}
+export interface SigintSensorSummary { sensor_id: string; name: string; owner: string; sensor_type: string; authorized: boolean; purpose: string; mission_ids: string[]; valid_from: string; valid_until: string; tlp: Tlp; revoked: boolean }
+export interface SigintSensorList { sensors: SigintSensorSummary[]; count: number }
+
+export interface RagAnswerResponse {
+  answer: string;
+  abstained: boolean;
+  query_type: string;
+  citations: string[];
+  invalid_citations: string[];
+  unsupported_claims: string[];
+  contradictions: string[];
+  evidence_count: number;
+  evidence_strength: Record<string, unknown>;
+  confidence: null;
+}
+
+export interface ReportResponse { report: Record<string, unknown>; markdown: string }
+export interface AgentProfileSummary {
+  agent_id: string;
+  name: string;
+  role: string;
+  description: string;
+  model: string;
+  prompt_version: string;
+  allowed_tools: string[];
+  max_tokens: number;
+  timeout_s: number;
+  rate_limit_per_min: number;
+  budget_tokens_per_run: number;
+  can_write_graph: false;
+}
+export interface AgentProfileList { agents: AgentProfileSummary[]; count: number }
+
+export interface VaultRecord {
+  evidence_id: string;
+  kind: string;
+  content_sha256: string;
+  prev_hash: string;
+  chain_hash: string;
+  mission_id: string;
+  source_id: string;
+  tlp: Tlp;
+  captured_at: string;
+  size_bytes: number;
+  mime_type: string;
+  metadata: Record<string, unknown>;
+  supporting_evidence_ids: string[];
+}
+export interface VaultEvidenceResponse {
+  records: VaultRecord[];
+  count: number;
+  chain: { valid: boolean; records_checked: number; first_invalid_index: number | null; first_invalid_evidence_id: string | null; reason: string; blob_mismatches: string[] };
+}
+
 export const ENTITY_LABEL_VALUES = [
   "Person",
   "Organization",
@@ -475,6 +629,89 @@ export const api = {
   /** `searchRag` — POST /search/rag (VIEWER+, siempre con citations) */
   searchRag: (body: RagQuery): Promise<RagResponse> =>
     request<RagResponse>("/search/rag", { method: "POST", body }),
+
+  /* ── v3.2: DIRECTOR_CELL, fuentes, fusión, SIGINT, RAG, informes, agentes y vault ── */
+  /** `listMissions` — GET /missions (VIEWER+) */
+  listMissions: (query: { state?: MissionState; limit?: number } = {}): Promise<MissionList> =>
+    request<MissionList>("/missions", { query }),
+
+  /** `createMission` — POST /missions (ANALYST+) */
+  createMission: (body: {
+    name: string;
+    purpose: string;
+    legal_basis: string;
+    tlp?: Tlp;
+    priority?: number;
+    pir?: string[];
+    eei?: string[];
+  }): Promise<MissionSummary> => request<MissionSummary>("/missions", { method: "POST", body }),
+
+  /** `getMission` — GET /missions/{mission_id} (VIEWER+) */
+  getMission: (missionId: string): Promise<MissionSummary> =>
+    request<MissionSummary>(`/missions/${encodeURIComponent(missionId)}`),
+
+  /** `transitionMission` — POST /missions/{mission_id}/transition (ANALYST+) */
+  transitionMission: (missionId: string, body: { target: MissionState; reason: string }): Promise<MissionSummary> =>
+    request<MissionSummary>(`/missions/${encodeURIComponent(missionId)}/transition`, {
+      method: "POST",
+      body,
+    }),
+
+  /** `scheduleMissionTask` — POST /missions/{mission_id}/tasks (ANALYST+) */
+  scheduleMissionTask: (
+    missionId: string,
+    body: { name: string; payload?: Record<string, unknown>; priority?: number; max_attempts?: number; timeout_s?: number; idempotency_key?: string },
+  ): Promise<MissionTaskSummary> =>
+    request<MissionTaskSummary>(`/missions/${encodeURIComponent(missionId)}/tasks`, {
+      method: "POST",
+      body,
+    }),
+
+  /** `listMissionTasks` — GET /missions/{mission_id}/tasks (VIEWER+) */
+  listMissionTasks: (missionId: string): Promise<MissionTaskList> =>
+    request<MissionTaskList>(`/missions/${encodeURIComponent(missionId)}/tasks`),
+
+  /** `listMissionAudit` — GET /missions/{mission_id}/audit (ANALYST+) */
+  listMissionAudit: (missionId: string): Promise<MissionAuditList> =>
+    request<MissionAuditList>(`/missions/${encodeURIComponent(missionId)}/audit`),
+
+  /** `evaluateSources` — POST /sources/evaluate (ANALYST+) */
+  evaluateSources: (body: Record<string, unknown>): Promise<SourceEvaluationResponse> =>
+    request<SourceEvaluationResponse>("/sources/evaluate", { method: "POST", body }),
+
+  /** `listSources` — GET /sources (VIEWER+) */
+  listSources: (query: { available?: boolean } = {}): Promise<SourceListResponse> =>
+    request<SourceListResponse>("/sources", { query }),
+
+  /** `correlateObservations` — POST /fusion/correlate (ANALYST+) */
+  correlateObservations: (body: Record<string, unknown>): Promise<CorrelationResponse> =>
+    request<CorrelationResponse>("/fusion/correlate", { method: "POST", body }),
+
+  /** `ingestSigintEvent` — POST /sigint/events (ANALYST+) */
+  ingestSigintEvent: (body: Record<string, unknown>): Promise<SigintEventSummary> =>
+    request<SigintEventSummary>("/sigint/events", { method: "POST", body }),
+
+  /** `listSigintSensors` — GET /sigint/sensors (VIEWER+) */
+  listSigintSensors: (): Promise<SigintSensorList> => request<SigintSensorList>("/sigint/sensors"),
+
+  /** `answerRag` — POST /rag/answer (VIEWER+) */
+  answerRag: (body: { query: string; mission_id?: string; as_of?: string; top_k?: number }): Promise<RagAnswerResponse> =>
+    request<RagAnswerResponse>("/rag/answer", { method: "POST", body }),
+
+  /** `generateReport` — POST /reports/generate (ANALYST+) */
+  generateReport: (body: Record<string, unknown>): Promise<ReportResponse> =>
+    request<ReportResponse>("/reports/generate", { method: "POST", body }),
+
+  /** `listAgentProfiles` — GET /agents (ADMIN) */
+  listAgentProfiles: (): Promise<AgentProfileList> => request<AgentProfileList>("/agents"),
+
+  /** `listVaultEvidence` — GET /evidence/vault (VIEWER+) */
+  listVaultEvidence: (query: { mission_id?: string; limit?: number } = {}): Promise<VaultEvidenceResponse> =>
+    request<VaultEvidenceResponse>("/evidence/vault", { query }),
+
+  /** `createEvidenceManifest` — POST /evidence/manifests (ANALYST+) */
+  createEvidenceManifest: (body: { mission_id: string; evidence_ids: string[]; model_versions?: Record<string, string> }): Promise<Record<string, unknown>> =>
+    request<Record<string, unknown>>("/evidence/manifests", { method: "POST", body }),
 
   /* ── system ─────────────────────────────────────────────────────── */
   /** `getInfo` — GET /info (público: salud y versión) */
