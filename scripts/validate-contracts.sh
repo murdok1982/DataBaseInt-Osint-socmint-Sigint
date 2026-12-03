@@ -9,8 +9,9 @@ cd "$(dirname "$0")/.."
 fail=0
 
 # `python` puede ser un shim distinto entre Git Bash/Windows y CI. Se elige el
-# primer intérprete que tenga las dependencias de validación; si no existe, los
-# pasos 4/5 se saltan y el sello queda bloqueado.
+# primer intérprete que tenga las dependencias de validación. Si no existe,
+# los pasos 4/5 se saltan y el sello queda bloqueado (salvo que
+# REQUIRE_CONTRACT_VALIDATORS=1, donde se considera un fallo del gate).
 PYTHON_BIN="${PYTHON_BIN:-}"
 if [ -z "$PYTHON_BIN" ]; then
   for candidate in python3 python C:/Python314/python.exe /c/Python314/python.exe /mnt/c/Python314/python.exe; do
@@ -28,6 +29,13 @@ if [ -z "$PYTHON_BIN" ]; then
       break
     fi
   done
+fi
+REQUIRE_CONTRACT_VALIDATORS="${REQUIRE_CONTRACT_VALIDATORS:-0}"
+if [ -n "$PYTHON_BIN" ] && ! "$PYTHON_BIN" -c 'import jsonschema, pglast' >/dev/null 2>&1; then
+  if [ "$REQUIRE_CONTRACT_VALIDATORS" = "1" ]; then
+    echo "FALLO: faltan jsonschema/pglast y REQUIRE_CONTRACT_VALIDATORS=1." >&2
+    exit 1
+  fi
 fi
 
 echo "[1/5] Validando extraction-schema.json (JSON Schema draft 2020-12)..."

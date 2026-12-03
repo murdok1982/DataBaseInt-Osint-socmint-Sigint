@@ -14,6 +14,10 @@ testcontainers[postgres]>=4
 httpx>=0.27
 #: Lectura de docker-compose.prod.yml en los tests de despliegue (SPEC-04/06).
 pyyaml>=6
+#: Parser real de PostgreSQL para validar el DDL v3.1 contra la migración
+#: (scripts/validate-contracts.sh, paso 5). Sin esta dependencia el gate de
+#: contratos se saltaba silenciosamente en CI.
+pglast>=7
 
 # --- Análisis estático ---
 mypy>=1.11
