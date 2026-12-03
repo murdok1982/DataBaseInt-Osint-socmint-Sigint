@@ -207,6 +207,29 @@ ALLOWED_ROLES_BY_OPERATION: dict[str, Optional[FrozenSet[Role]]] = {
     # --- v3.1 evidencia (SPEC-04 inspector) ---
     "getEvidence": HUMAN_ROLES,
     "verifyEvidence": frozenset({Role.ADMIN, Role.ANALYST}),
+    # --- v3.2 misiones (DIRECTOR_CELL) ---
+    "createMission": frozenset({Role.ADMIN, Role.ANALYST}),
+    "listMissions": HUMAN_ROLES,
+    "getMission": HUMAN_ROLES,
+    "transitionMission": frozenset({Role.ADMIN, Role.ANALYST}),
+    "scheduleMissionTask": frozenset({Role.ADMIN, Role.ANALYST}),
+    "listMissionTasks": HUMAN_ROLES,
+    "listMissionAudit": frozenset({Role.ADMIN, Role.ANALYST}),
+    # --- v3.2 fuentes y fusión ---
+    "evaluateSources": frozenset({Role.ADMIN, Role.ANALYST}),
+    "listSources": HUMAN_ROLES,
+    "correlateObservations": frozenset({Role.ADMIN, Role.ANALYST}),
+    # --- v3.2 SIGINT restringido ---
+    "ingestSigintEvent": frozenset({Role.ADMIN, Role.ANALYST}),
+    "listSigintSensors": HUMAN_ROLES,
+    # --- v3.2 RAG, informes y agentes ---
+    "answerRag": HUMAN_ROLES,
+    "generateReport": frozenset({Role.ADMIN, Role.ANALYST}),
+    "listAgentProfiles": frozenset({Role.ADMIN}),
+    # --- v3.2 Evidence Vault ---
+    "appendEvidence": frozenset({Role.ADMIN, Role.ANALYST}),
+    "listVaultEvidence": HUMAN_ROLES,
+    "createEvidenceManifest": frozenset({Role.ADMIN, Role.ANALYST}),
     # --- system (contrato v1.1.0) ---
     "getInfo": None,  # público
 }
@@ -330,6 +353,59 @@ ENDPOINT_MATRIX: tuple[tuple[str, str, str, Optional[Permission]], ...] = (
         "GET",
         "/api/v1/evidence/{evidence_id}/verify",
         "verifyEvidence",
+        Permission.COHERENCE_RESOLVE,
+    ),
+    # --- v3.2 misiones ---
+    ("POST", "/api/v1/missions", "createMission", Permission.ANALYSIS_WRITE),
+    ("GET", "/api/v1/missions", "listMissions", Permission.GRAPH_READ),
+    ("GET", "/api/v1/missions/{mission_id}", "getMission", Permission.GRAPH_READ),
+    (
+        "POST",
+        "/api/v1/missions/{mission_id}/transition",
+        "transitionMission",
+        Permission.ANALYSIS_WRITE,
+    ),
+    (
+        "POST",
+        "/api/v1/missions/{mission_id}/tasks",
+        "scheduleMissionTask",
+        Permission.ANALYSIS_WRITE,
+    ),
+    (
+        "GET",
+        "/api/v1/missions/{mission_id}/tasks",
+        "listMissionTasks",
+        Permission.GRAPH_READ,
+    ),
+    (
+        "GET",
+        "/api/v1/missions/{mission_id}/audit",
+        "listMissionAudit",
+        Permission.COHERENCE_RESOLVE,
+    ),
+    # --- v3.2 fuentes y fusión ---
+    ("POST", "/api/v1/sources/evaluate", "evaluateSources", Permission.ANALYSIS_WRITE),
+    ("GET", "/api/v1/sources", "listSources", Permission.GRAPH_READ),
+    (
+        "POST",
+        "/api/v1/fusion/correlate",
+        "correlateObservations",
+        Permission.ANALYSIS_WRITE,
+    ),
+    # --- v3.2 SIGINT restringido ---
+    ("POST", "/api/v1/sigint/events", "ingestSigintEvent", Permission.INGEST_OSINT),
+    ("GET", "/api/v1/sigint/sensors", "listSigintSensors", Permission.GRAPH_READ),
+    # --- v3.2 RAG, informes y agentes ---
+    ("POST", "/api/v1/rag/answer", "answerRag", Permission.GRAPH_READ),
+    ("POST", "/api/v1/reports/generate", "generateReport", Permission.ANALYSIS_WRITE),
+    ("GET", "/api/v1/agents", "listAgentProfiles", Permission.ADMIN_MANAGE),
+    # --- v3.2 Evidence Vault ---
+    ("POST", "/api/v1/evidence/vault", "appendEvidence", Permission.ANALYSIS_WRITE),
+    ("GET", "/api/v1/evidence/vault", "listVaultEvidence", Permission.GRAPH_READ),
+    (
+        "POST",
+        "/api/v1/evidence/manifests",
+        "createEvidenceManifest",
         Permission.COHERENCE_RESOLVE,
     ),
     ("GET", "/api/v1/info", "getInfo", None),
