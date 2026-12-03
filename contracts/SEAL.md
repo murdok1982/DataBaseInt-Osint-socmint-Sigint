@@ -18,7 +18,7 @@ suite backend verde; `pip-audit` sin vulnerabilidades conocidas.
 
 | Contrato | Versión | SHA-256 |
 | :--- | :--- | :--- |
-| `openapi.yaml` | **v3.2.0** | `b982d5e6f9cf6e869f496b29f82a87d1ef697071cd11992ec21e2ec7e9162249` |
+| `openapi.yaml` | **v3.2.0** | `1fcd486ae98c761a29a560a1e58da843986d56cb923780226de7a0824958c19c` |
 | `v3/hermes-tools.json` | v3.1.0 (sin cambios) | `7b93ff8f58832b951aea187d4d8afde962fc9e91b5af41c9db5fad39bbed9f78` |
 | `v3/db-contract-v3.1.sql` | v3.1.0 (sin cambios) | `3c33e523b279f0ab6a415da9d6a94f7ed0fc2b5fb5b031787a31df465008bb38` |
 | `v3/agent-contracts.json` | v3.0.0 (sin cambios) | `6b10056d7c88feff77a03ebf7d1ed2a673ecfaeca6bdbb8f577c1ba93f87d90f` |

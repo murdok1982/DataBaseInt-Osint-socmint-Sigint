@@ -9,6 +9,7 @@ info:
     Toda respuesta incluye la cabecera X-Request-ID (SPEC-06 §1.3).
   license:
     name: Proprietary
+    url: https://example.org/osint-nexus/license
 servers:
   - url: https://api.osint-nexus.local/api/v1
 tags:
@@ -1778,6 +1779,11 @@ components:
           schema: { $ref: '#/components/schemas/Error' }
     PayloadTooLarge:
       description: Se excedió el límite de nodos/aristas de la consulta
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    ServiceUnavailable:
+      description: Dependencia no configurada o temporalmente no disponible
       content:
         application/json:
           schema: { $ref: '#/components/schemas/Error' }
