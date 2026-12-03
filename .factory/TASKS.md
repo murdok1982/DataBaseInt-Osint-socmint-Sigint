@@ -1,8 +1,8 @@
 # AUTONOMOUS EXECUTION BACKLOG
 
 - **Project Name:** OSINT NEXUS 3.2 — Multi-INT Intelligence Fusion & Evidence Platform
-- **Current Phase:** `PHASE_0`
-- **Progress:** `0 / 44` tasks verified (`0%`)
+- **Current Phase:** `PHASE_11`
+- **Progress:** `43 / 44` tasks verified (`98%`)
 - **State Legend:**
   - `- [ ]` Pending (Listo para ejecutar)
   - `- [~]` In Progress (Asignado a subagente activo)
@@ -15,7 +15,7 @@
 
 ## PHASE 0: AUDITORÍA, BASELINE Y CI
 
-- [ ] **TASK-001:** Auditoría forense: arquitectura real, deuda técnica, seguridad, consistencia SDD y baseline de tests.
+- [x] **TASK-001:** Auditoría forense: arquitectura real, deuda técnica, seguridad, consistencia SDD y baseline de tests.
   - **Owner:** `@architect` → `@qa-verifier`
   - **Depends On:** `NONE`
   - **Spec Ref:** `.factory/SPEC.md` REQ-01, AC-01, AC-02
@@ -23,7 +23,7 @@
   - **Verification:** `cd apps/backend && python -m pytest -q`; `python scripts/audit_sdd.py`
   - **Retries:** `0/3`
 
-- [ ] **TASK-002:** Corregir el job `contracts` de CI instalando dependencias de auditoría (`jsonschema`, `pyyaml`).
+- [x] **TASK-002:** Corregir el job `contracts` de CI instalando dependencias de auditoría (`jsonschema`, `pyyaml`).
   - **Owner:** `@builder` → `@qa-verifier`
   - **Depends On:** `TASK-001`
   - **Spec Ref:** REQ-02, AC-03
@@ -31,7 +31,7 @@
   - **Verification:** `python scripts/audit_sdd.py` en runner limpio
   - **Retries:** `0/3`
 
-- [ ] **TASK-003:** Actualizar FastAPI/Starlette a versiones sin CVEs y verificar compatibilidad con la suite.
+- [x] **TASK-003:** Actualizar FastAPI/Starlette a versiones sin CVEs y verificar compatibilidad con la suite.
   - **Owner:** `@builder` → `@qa-verifier`
   - **Depends On:** `TASK-001`
   - **Spec Ref:** REQ-02, AC-04
@@ -39,7 +39,7 @@
   - **Verification:** `pip-audit -r ...`; `python -m pytest -q`
   - **Retries:** `0/3`
 
-- [ ] **TASK-004:** Hacer que `validate-contracts.sh` detecte `python3` y no omita validaciones en Linux.
+- [x] **TASK-004:** Hacer que `validate-contracts.sh` detecte `python3` y no omita validaciones en Linux.
   - **Owner:** `@builder` → `@qa-verifier`
   - **Depends On:** `TASK-001`
   - **Spec Ref:** REQ-02
@@ -51,7 +51,7 @@
 
 ## PHASE 1: EVIDENCE TRUST
 
-- [ ] **TASK-005:** Implementar Evidence Vault append-only con SHA-256, hash chain y detección del primer eslabón roto.
+- [x] **TASK-005:** Implementar Evidence Vault append-only con SHA-256, hash chain y detección del primer eslabón roto.
   - **Owner:** `@builder` → `@qa-verifier`
   - **Depends On:** `TASK-003`
   - **Spec Ref:** REQ-03, AC-05
@@ -59,7 +59,7 @@
   - **Verification:** `python -m pytest tests/v32/test_evidence_vault.py -q`
   - **Retries:** `0/3`
 
-- [ ] **TASK-006:** Añadir manifiestos firmados HMAC-SHA256 y checkpoints externos verificables.
+- [x] **TASK-006:** Añadir manifiestos firmados HMAC-SHA256 y checkpoints externos verificables.
   - **Owner:** `@builder` → `@qa-verifier`
   - **Depends On:** `TASK-005`
   - **Spec Ref:** REQ-03, AC-06
@@ -67,7 +67,7 @@
   - **Verification:** `python -m pytest tests/v32/test_evidence_vault.py -q`
   - **Retries:** `0/3`
 
-- [ ] **TASK-007:** Separar evidencia original, metadatos, extracciones, anotaciones y propuestas en el modelo del vault.
+- [x] **TASK-007:** Separar evidencia original, metadatos, extracciones, anotaciones y propuestas en el modelo del vault.
   - **Owner:** `@builder` → `@qa-verifier`
   - **Depends On:** `TASK-005`
   - **Spec Ref:** REQ-03
@@ -79,7 +79,7 @@
 
 ## PHASE 2: DIRECTOR_CELL
 
-- [ ] **TASK-008:** Implementar máquina de estados de misión con transiciones válidas y auditoría.
+- [x] **TASK-008:** Implementar máquina de estados de misión con transiciones válidas y auditoría.
   - **Owner:** `@builder` → `@qa-verifier`
   - **Depends On:** `TASK-003`
   - **Spec Ref:** REQ-04, AC-07
@@ -87,7 +87,7 @@
   - **Verification:** `python -m pytest tests/v32/test_mission_orchestrator.py -q`
   - **Retries:** `0/3`
 
-- [ ] **TASK-009:** Implementar scheduler con reintentos acotados, backoff, timeouts, idempotencia y DLQ.
+- [x] **TASK-009:** Implementar scheduler con reintentos acotados, backoff, timeouts, idempotencia y DLQ.
   - **Owner:** `@builder` → `@qa-verifier`
   - **Depends On:** `TASK-008`
   - **Spec Ref:** REQ-04, AC-08
@@ -95,7 +95,7 @@
   - **Verification:** `python -m pytest tests/v32/test_mission_orchestrator.py -q`
   - **Retries:** `0/3`
 
-- [ ] **TASK-010:** Añadir circuit breaker, cancelación y recuperación de tareas.
+- [x] **TASK-010:** Añadir circuit breaker, cancelación y recuperación de tareas.
   - **Owner:** `@builder` → `@qa-verifier`
   - **Depends On:** `TASK-009`
   - **Spec Ref:** REQ-04
@@ -107,7 +107,7 @@
 
 ## PHASE 3: SOURCE INTELLIGENCE
 
-- [ ] **TASK-011:** Modelar registro de fuentes con fiabilidad, independencia, frescura, sesgo y cobertura.
+- [x] **TASK-011:** Modelar registro de fuentes con fiabilidad, independencia, frescura, sesgo y cobertura.
   - **Owner:** `@builder` → `@qa-verifier`
   - **Depends On:** `TASK-003`
   - **Spec Ref:** REQ-05, AC-09
@@ -115,7 +115,7 @@
   - **Verification:** `python -m pytest tests/v32/test_source_intelligence.py -q`
   - **Retries:** `0/3`
 
-- [ ] **TASK-012:** Detectar republicaciones y dependencia de fuente primaria común.
+- [x] **TASK-012:** Detectar republicaciones y dependencia de fuente primaria común.
   - **Owner:** `@builder` → `@qa-verifier`
   - **Depends On:** `TASK-011`
   - **Spec Ref:** REQ-05
@@ -123,7 +123,7 @@
   - **Verification:** `python -m pytest tests/v32/test_source_intelligence.py -q`
   - **Retries:** `0/3`
 
-- [ ] **TASK-013:** Implementar puntuación de calidad y alertas por fuente obsoleta/no disponible.
+- [x] **TASK-013:** Implementar puntuación de calidad y alertas por fuente obsoleta/no disponible.
   - **Owner:** `@builder` → `@qa-verifier`
   - **Depends On:** `TASK-011`
   - **Spec Ref:** REQ-05
@@ -135,7 +135,7 @@
 
 ## PHASE 4: FUSIÓN MULTI-INT
 
-- [ ] **TASK-014:** Implementar evaluación Almirantazgo `[A-F][1-6]` por aserción y conversión a confianza separada.
+- [x] **TASK-014:** Implementar evaluación Almirantazgo `[A-F][1-6]` por aserción y conversión a confianza separada.
   - **Owner:** `@builder` → `@qa-verifier`
   - **Depends On:** `TASK-003`
   - **Spec Ref:** REQ-06, AC-11
@@ -143,7 +143,7 @@
   - **Verification:** `python -m pytest tests/v32/test_admiralty.py -q`
   - **Retries:** `0/3`
 
-- [ ] **TASK-015:** Correlación temporal/espacial/entidad con ventana, precisión, apoyo y contradicción.
+- [x] **TASK-015:** Correlación temporal/espacial/entidad con ventana, precisión, apoyo y contradicción.
   - **Owner:** `@builder` → `@qa-verifier`
   - **Depends On:** `TASK-014`
   - **Spec Ref:** REQ-06, AC-10
@@ -151,7 +151,7 @@
   - **Verification:** `python -m pytest tests/v32/test_multiint_correlation.py -q`
   - **Retries:** `0/3`
 
-- [ ] **TASK-016:** Garantizar `CANDIDATE`, `requires_human_review=true` y ausencia de atribución automática.
+- [x] **TASK-016:** Garantizar `CANDIDATE`, `requires_human_review=true` y ausencia de atribución automática.
   - **Owner:** `@builder` → `@qa-verifier`
   - **Depends On:** `TASK-015`
   - **Spec Ref:** REQ-06
@@ -163,7 +163,7 @@
 
 ## PHASE 5: ENTITY RESOLUTION
 
-- [ ] **TASK-017:** Implementar señales deterministas, probabilísticas, temporales, contextuales y de grafo con pesos.
+- [x] **TASK-017:** Implementar señales deterministas, probabilísticas, temporales, contextuales y de grafo con pesos.
   - **Owner:** `@builder` → `@qa-verifier`
   - **Depends On:** `TASK-003`
   - **Spec Ref:** REQ-07, AC-12
@@ -171,7 +171,7 @@
   - **Verification:** `python -m pytest tests/v32/test_entity_resolution_v4.py -q`
   - **Retries:** `0/3`
 
-- [ ] **TASK-018:** Producir propuestas explicables con evidencias, contradicciones e incertidumbre; nunca fusionar por señal débil.
+- [x] **TASK-018:** Producir propuestas explicables con evidencias, contradicciones e incertidumbre; nunca fusionar por señal débil.
   - **Owner:** `@builder` → `@qa-verifier`
   - **Depends On:** `TASK-017`
   - **Spec Ref:** REQ-07
@@ -183,7 +183,7 @@
 
 ## PHASE 6: SIGINT RESTRINGIDO
 
-- [ ] **TASK-019:** Registro de sensores, autorización y policy engine fail-closed.
+- [x] **TASK-019:** Registro de sensores, autorización y policy engine fail-closed.
   - **Owner:** `@builder` → `@qa-verifier`
   - **Depends On:** `TASK-003`
   - **Spec Ref:** REQ-08, AC-13
@@ -191,7 +191,7 @@
   - **Verification:** `python -m pytest tests/v32/test_sigint.py -q`
   - **Retries:** `0/3`
 
-- [ ] **TASK-020:** Normalizador de observables SIGINT con enmascarado y pseudonimización con clave.
+- [x] **TASK-020:** Normalizador de observables SIGINT con enmascarado y pseudonimización con clave.
   - **Owner:** `@builder` → `@qa-verifier`
   - **Depends On:** `TASK-019`
   - **Spec Ref:** REQ-08, AC-14
@@ -199,7 +199,7 @@
   - **Verification:** `python -m pytest tests/v32/test_sigint.py -q`
   - **Retries:** `0/3`
 
-- [ ] **TASK-021:** Correlación temporal/espacial de telemetría sintética sin inferir posiciones exactas.
+- [x] **TASK-021:** Correlación temporal/espacial de telemetría sintética sin inferir posiciones exactas.
   - **Owner:** `@builder` → `@qa-verifier`
   - **Depends On:** `TASK-020`
   - **Spec Ref:** REQ-08
@@ -211,7 +211,7 @@
 
 ## PHASE 7: AI ORCHESTRATOR & RAG
 
-- [ ] **TASK-022:** Abstracción de proveedor local (Ollama/llama.cpp/OpenAI-compatible) sin acoplar el dominio.
+- [x] **TASK-022:** Abstracción de proveedor local (Ollama/llama.cpp/OpenAI-compatible) sin acoplar el dominio.
   - **Owner:** `@builder` → `@qa-verifier`
   - **Depends On:** `TASK-003`
   - **Spec Ref:** REQ-09
@@ -219,7 +219,7 @@
   - **Verification:** `python -m pytest tests/v32/test_ai_orchestrator.py -q`
   - **Retries:** `0/3`
 
-- [ ] **TASK-023:** Perfiles de agente con permisos, herramientas, presupuesto, modelo y versión de prompt.
+- [x] **TASK-023:** Perfiles de agente con permisos, herramientas, presupuesto, modelo y versión de prompt.
   - **Owner:** `@builder` → `@qa-verifier`
   - **Depends On:** `TASK-022`
   - **Spec Ref:** REQ-09
@@ -227,7 +227,7 @@
   - **Verification:** `python -m pytest tests/v32/test_ai_orchestrator.py -q`
   - **Retries:** `0/3`
 
-- [ ] **TASK-024:** Guardrails: allowlist, JSON Schema, timeout, rate limit, detección de prompt injection y validación de salida.
+- [x] **TASK-024:** Guardrails: allowlist, JSON Schema, timeout, rate limit, detección de prompt injection y validación de salida.
   - **Owner:** `@builder` → `@qa-verifier`
   - **Depends On:** `TASK-023`
   - **Spec Ref:** REQ-09, AC-15, AC-16
@@ -235,7 +235,7 @@
   - **Verification:** `python -m pytest tests/v32/test_ai_orchestrator.py -q`
   - **Retries:** `0/3`
 
-- [ ] **TASK-025:** Hybrid Retrieval BM25 + vector + grafo + filtros temporales/TLP.
+- [x] **TASK-025:** Hybrid Retrieval BM25 + vector + grafo + filtros temporales/TLP.
   - **Owner:** `@builder` → `@qa-verifier`
   - **Depends On:** `TASK-003`
   - **Spec Ref:** REQ-10, AC-17
@@ -243,7 +243,7 @@
   - **Verification:** `python -m pytest tests/v32/test_rag.py -q`
   - **Retries:** `0/3`
 
-- [ ] **TASK-026:** Síntesis con citas verificables, abstención y detección de citas inexistentes.
+- [x] **TASK-026:** Síntesis con citas verificables, abstención y detección de citas inexistentes.
   - **Owner:** `@builder` → `@qa-verifier`
   - **Depends On:** `TASK-025`
   - **Spec Ref:** REQ-10, AC-18
@@ -255,7 +255,7 @@
 
 ## PHASE 8: GOBIERNO, INFORMES E INTEROPERABILIDAD
 
-- [ ] **TASK-027:** Lattice TLP, propósito, minimización, retención y control de exportación.
+- [x] **TASK-027:** Lattice TLP, propósito, minimización, retención y control de exportación.
   - **Owner:** `@builder` → `@qa-verifier`
   - **Depends On:** `TASK-003`
   - **Spec Ref:** REQ-11, AC-19
@@ -263,7 +263,7 @@
   - **Verification:** `python -m pytest tests/v32/test_governance.py -q`
   - **Retries:** `0/3`
 
-- [ ] **TASK-028:** Pseudonimización con HMAC-SHA256 y comparación constante; prohibido hash simple de PII.
+- [x] **TASK-028:** Pseudonimización con HMAC-SHA256 y comparación constante; prohibido hash simple de PII.
   - **Owner:** `@builder` → `@qa-verifier`
   - **Depends On:** `TASK-027`
   - **Spec Ref:** REQ-11, AC-20
@@ -271,7 +271,7 @@
   - **Verification:** `python -m pytest tests/v32/test_governance.py -q`
   - **Retries:** `0/3`
 
-- [ ] **TASK-029:** Informe reproducible Markdown/JSON con manifiesto, contradicciones, limitaciones y gaps.
+- [x] **TASK-029:** Informe reproducible Markdown/JSON con manifiesto, contradicciones, limitaciones y gaps.
   - **Owner:** `@builder` → `@qa-verifier`
   - **Depends On:** `TASK-003`
   - **Spec Ref:** REQ-12, AC-21
@@ -279,7 +279,7 @@
   - **Verification:** `python -m pytest tests/v32/test_reporting.py -q`
   - **Retries:** `0/3`
 
-- [ ] **TASK-030:** Exportadores STIX 2.1, MITRE ATT&CK y GeoJSON.
+- [x] **TASK-030:** Exportadores STIX 2.1, MITRE ATT&CK y GeoJSON.
   - **Owner:** `@builder` → `@qa-verifier`
   - **Depends On:** `TASK-029`
   - **Spec Ref:** REQ-12, AC-22
@@ -291,7 +291,7 @@
 
 ## PHASE 9: API v3.2 Y CONTRATO
 
-- [ ] **TASK-031:** Añadir rutas v3.2 aditivas para misiones, fuentes, fusión, SIGINT, RAG, informes, agentes y manifiestos.
+- [x] **TASK-031:** Añadir rutas v3.2 aditivas para misiones, fuentes, fusión, SIGINT, RAG, informes, agentes y manifiestos.
   - **Owner:** `@builder` → `@qa-verifier`
   - **Depends On:** `TASK-005..TASK-030`
   - **Spec Ref:** REQ-03..REQ-12
@@ -299,7 +299,7 @@
   - **Verification:** `python -m pytest tests/v32/test_api_v32.py -q`
   - **Retries:** `0/3`
 
-- [ ] **TASK-032:** Actualizar `contracts/openapi.yaml` v3.2.0, RBAC y re-sellar con hashes.
+- [x] **TASK-032:** Actualizar `contracts/openapi.yaml` v3.2.0, RBAC y re-sellar con hashes.
   - **Owner:** `@architect`
   - **Depends On:** `TASK-031`
   - **Spec Ref:** REQ-12
@@ -307,7 +307,7 @@
   - **Verification:** `python scripts/audit_sdd.py`; `bash scripts/validate-contracts.sh`
   - **Retries:** `0/3`
 
-- [ ] **TASK-033:** Tests de RBAC/TLP y validación estricta de las rutas nuevas.
+- [x] **TASK-033:** Tests de RBAC/TLP y validación estricta de las rutas nuevas.
   - **Owner:** `@qa-verifier`
   - **Depends On:** `TASK-031`
   - **Spec Ref:** REQ-12
@@ -319,7 +319,7 @@
 
 ## PHASE 10: INTELLIGENCE COMMAND CENTER
 
-- [ ] **TASK-034:** Tokens y primitivas UI (Skeleton, EmptyState, ErrorBanner, PageHeader, StatCard).
+- [x] **TASK-034:** Tokens y primitivas UI (Skeleton, EmptyState, ErrorBanner, PageHeader, StatCard).
   - **Owner:** `@frontend-engineer` → `@ui-artisan` → `@qa-verifier`
   - **Depends On:** `NONE`
   - **Spec Ref:** REQ-13, AC-23
@@ -327,7 +327,7 @@
   - **Verification:** `npx tsc --noEmit`; `npm run test`
   - **Retries:** `0/3`
 
-- [ ] **TASK-035:** Vistas: Executive Dashboard, Missions, Sources, Evidence Vault, Correlation, Hypotheses, GEOINT, GraphRAG, Reports, Agents, Audit/Governance, System Health.
+- [x] **TASK-035:** Vistas: Executive Dashboard, Missions, Sources, Evidence Vault, Correlation, Hypotheses, GEOINT, GraphRAG, Reports, Agents, Audit/Governance, System Health.
   - **Owner:** `@frontend-engineer` → `@ui-artisan` → `@qa-verifier`
   - **Depends On:** `TASK-034`
   - **Spec Ref:** REQ-13, AC-23
@@ -335,7 +335,7 @@
   - **Verification:** `npx tsc --noEmit`; `npm run build`
   - **Retries:** `0/3`
 
-- [ ] **TASK-036:** Cliente API tipado y contratos de tipos para las rutas v3.2.
+- [x] **TASK-036:** Cliente API tipado y contratos de tipos para las rutas v3.2.
   - **Owner:** `@frontend-engineer`
   - **Depends On:** `TASK-031`
   - **Spec Ref:** REQ-13
@@ -343,7 +343,7 @@
   - **Verification:** `npx tsc --noEmit`
   - **Retries:** `0/3`
 
-- [ ] **TASK-037:** Tests de accesibilidad y estados de UI (Vitest/Playwright).
+- [x] **TASK-037:** Tests de accesibilidad y estados de UI (Vitest/Playwright).
   - **Owner:** `@qa-verifier`
   - **Depends On:** `TASK-035`
   - **Spec Ref:** REQ-13, AC-24
@@ -355,7 +355,7 @@
 
 ## PHASE 11: DOCUMENTACIÓN, SEGURIDAD Y CIERRE
 
-- [ ] **TASK-038:** `docs/ARCHITECTURE.md`, `DATA_MODEL.md`, `AGENT_ARCHITECTURE.md`, `EVIDENCE_CHAIN.md`, `THREAT_MODEL.md`.
+- [x] **TASK-038:** `docs/ARCHITECTURE.md`, `DATA_MODEL.md`, `AGENT_ARCHITECTURE.md`, `EVIDENCE_CHAIN.md`, `THREAT_MODEL.md`.
   - **Owner:** `@documentation-engineer`
   - **Depends On:** `TASK-005..TASK-032`
   - **Spec Ref:** REQ-01..REQ-13
@@ -363,7 +363,7 @@
   - **Verification:** revisión de enlaces y coherencia con `.factory/`
   - **Retries:** `0/3`
 
-- [ ] **TASK-039:** `docs/DEPLOYMENT.md`, `DISASTER_RECOVERY.md`, `OPERATIONS_RUNBOOK.md`, `SECURITY.md`, `PRIVACY.md`.
+- [x] **TASK-039:** `docs/DEPLOYMENT.md`, `DISASTER_RECOVERY.md`, `OPERATIONS_RUNBOOK.md`, `SECURITY.md`, `PRIVACY.md`.
   - **Owner:** `@documentation-engineer`
   - **Depends On:** `TASK-038`
   - **Spec Ref:** REQ-01..REQ-13
@@ -371,7 +371,7 @@
   - **Verification:** revisión de comandos y variables
   - **Retries:** `0/3`
 
-- [ ] **TASK-040:** Auditoría adversarial AppSec y remediación de hallazgos CRITICAL/HIGH.
+- [x] **TASK-040:** Auditoría adversarial AppSec y remediación de hallazgos CRITICAL/HIGH.
   - **Owner:** `@redteam-auditor` → `@qa-verifier`
   - **Depends On:** `TASK-031`
   - **Spec Ref:** `.factory/SECURITY_AUDIT.md`
@@ -379,7 +379,7 @@
   - **Verification:** 0 CRITICAL / 0 HIGH abiertos
   - **Retries:** `0/3`
 
-- [ ] **TASK-041:** Actualizar `README.md`, `CHANGELOG.md` y matriz de implementación.
+- [x] **TASK-041:** Actualizar `README.md`, `CHANGELOG.md` y matriz de implementación.
   - **Owner:** `@documentation-engineer`
   - **Depends On:** `TASK-038`
   - **Spec Ref:** REQ-01..REQ-13
@@ -387,7 +387,7 @@
   - **Verification:** enlaces válidos; comandos reproducibles
   - **Retries:** `0/3`
 
-- [ ] **TASK-042:** Ejecutar suite completa backend/informant/HERMES/contratos y registrar evidencia.
+- [x] **TASK-042:** Ejecutar suite completa backend/informant/HERMES/contratos y registrar evidencia.
   - **Owner:** `@qa-verifier`
   - **Depends On:** `TASK-005..TASK-037`
   - **Spec Ref:** todos los AC
@@ -395,7 +395,7 @@
   - **Verification:** `pytest`, `audit_sdd.py`, `validate-contracts.sh`
   - **Retries:** `0/3`
 
-- [ ] **TASK-043:** Verificación frontend (tsc, lint, Vitest, build) o registro explícito `NOT_EXECUTED`.
+- [x] **TASK-043:** Verificación frontend (tsc, lint, Vitest, build) o registro explícito `NOT_EXECUTED`.
   - **Owner:** `@qa-verifier`
   - **Depends On:** `TASK-035`
   - **Spec Ref:** AC-23, AC-24
@@ -403,7 +403,7 @@
   - **Verification:** `npm run test`; `npm run build`
   - **Retries:** `0/3`
 
-- [ ] **TASK-044:** Cierre: commits atómicos, push y acta de entrega con riesgos residuales.
+- [~] **TASK-044:** Cierre: commits atómicos, push y acta de entrega con riesgos residuales.
   - **Owner:** `@release-manager`
   - **Depends On:** `TASK-042`, `TASK-043`
   - **Spec Ref:** Definition of Done

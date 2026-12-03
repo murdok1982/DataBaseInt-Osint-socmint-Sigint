@@ -74,75 +74,75 @@ Jerarquía humana: `ADMIN ⊃ ANALYST ⊃ VIEWER`. `AI_INFORMANT` queda fuera de
 
 ### Feature 3: Evidence Vault
 - **REQ-03:** Toda evidencia SHALL conservar bytes, SHA-256, procedencia, TLP y un eslabón de hash chain verificable; una alteración SHALL detectarse.
-  - [ ] **AC-05:** **Dado** un lote de evidencias, **cuando** se verifica la cadena, **entonces** devuelve `valid=True`; si se altera un byte, **entonces** devuelve el primer eslabón roto.
+  - [x] **AC-05:** **Dado** un lote de evidencias, **cuando** se verifica la cadena, **entonces** devuelve `valid=True`; si se altera un byte, **entonces** devuelve el primer eslabón roto.
     - *Verification Test:* `apps/backend/tests/v32/test_evidence_vault.py`
-  - [ ] **AC-06:** **Dado** un manifiesto firmado, **cuando** se modifica su contenido, **entonces** la firma HMAC no verifica.
+  - [x] **AC-06:** **Dado** un manifiesto firmado, **cuando** se modifica su contenido, **entonces** la firma HMAC no verifica.
     - *Verification Test:* `apps/backend/tests/v32/test_evidence_vault.py`
 
 ### Feature 4: Mission Orchestrator
 - **REQ-04:** Una misión SHALL seguir la máquina `DRAFT→APPROVED→ACTIVE→PAUSED→COMPLETED/CANCELLED→ARCHIVED`, con transiciones inválidas rechazadas y auditoría.
-  - [ ] **AC-07:** **Dado** una misión `DRAFT`, **cuando** se intenta `COMPLETED`, **entonces** se rechaza con `InvalidTransition`.
+  - [x] **AC-07:** **Dado** una misión `DRAFT`, **cuando** se intenta `COMPLETED`, **entonces** se rechaza con `InvalidTransition`.
     - *Verification Test:* `apps/backend/tests/v32/test_mission_orchestrator.py`
-  - [ ] **AC-08:** **Dado** un fallo transitorio, **cuando** el scheduler reintenta, **entonces** respeta el máximo y envía a DLQ al agotarlo.
+  - [x] **AC-08:** **Dado** un fallo transitorio, **cuando** el scheduler reintenta, **entonces** respeta el máximo y envía a DLQ al agotarlo.
     - *Verification Test:* `apps/backend/tests/v32/test_mission_orchestrator.py`
 
 ### Feature 5: Source Intelligence
 - **REQ-05:** Las fuentes SHALL evaluarse por fiabilidad, independencia, frescura, sesgo, cobertura y republicación; diez republicaciones no equivalen a diez confirmaciones.
-  - [ ] **AC-09:** **Dado** un conjunto con fuente primaria y cinco republicaciones, **cuando** se calcula independencia, **entonces** cuenta como una sola fuente independiente.
+  - [x] **AC-09:** **Dado** un conjunto con fuente primaria y cinco republicaciones, **cuando** se calcula independencia, **entonces** cuenta como una sola fuente independiente.
     - *Verification Test:* `apps/backend/tests/v32/test_source_intelligence.py`
 
 ### Feature 6: Fusión multi-INT y Almirantazgo
 - **REQ-06:** Toda aserción SHALL llevar código Almirantazgo `[A-F][1-6]` y la fusión SHALL separar evidencia de apoyo y contradictoria, sin atribución automática.
-  - [ ] **AC-10:** **Dado** dos observaciones con ventana temporal y precisión espacial, **cuando** se correlacionan, **entonces** el resultado es `CANDIDATE` con explicación y `requires_human_review=true`.
+  - [x] **AC-10:** **Dado** dos observaciones con ventana temporal y precisión espacial, **cuando** se correlacionan, **entonces** el resultado es `CANDIDATE` con explicación y `requires_human_review=true`.
     - *Verification Test:* `apps/backend/tests/v32/test_multiint_correlation.py`
-  - [ ] **AC-11:** **Dado** un código `Z9`, **cuando** se parsea, **entonces** se rechaza.
+  - [x] **AC-11:** **Dado** un código `Z9`, **cuando** se parsea, **entonces** se rechaza.
     - *Verification Test:* `apps/backend/tests/v32/test_admiralty.py`
 
 ### Feature 7: Entity Resolution explicable
 - **REQ-07:** Ninguna coincidencia SHALL fusionar entidades automáticamente; toda propuesta SHALL incluir señales, pesos, evidencias, contradicciones e incertidumbre.
-  - [ ] **AC-12:** **Dado** dos entidades que comparten solo un alias, **cuando** se resuelven, **entonces** el resultado es `NEEDS_REVIEW` (no `MERGE`).
+  - [x] **AC-12:** **Dado** dos entidades que comparten solo un alias, **cuando** se resuelven, **entonces** el resultado es `NEEDS_REVIEW` (no `MERGE`).
     - *Verification Test:* `apps/backend/tests/v32/test_entity_resolution_v4.py`
 
 ### Feature 8: SIGINT restringido
 - **REQ-08:** El módulo SIGINT SHALL registrar sensores autorizados y SHALL rechazar telemetría sin autorización, finalidad o misión; SHALL funcionar con datos sintéticos.
-  - [ ] **AC-13:** **Dado** un sensor no autorizado, **cuando** se ingesta telemetría, **entonces** se rechaza con `SensorNotAuthorized`.
+  - [x] **AC-13:** **Dado** un sensor no autorizado, **cuando** se ingesta telemetría, **entonces** se rechaza con `SensorNotAuthorized`.
     - *Verification Test:* `apps/backend/tests/v32/test_sigint.py`
-  - [ ] **AC-14:** **Dado** un IMSI/MSISDN, **cuando** se serializa, **entonces** aparece enmascarado y con hash con clave.
+  - [x] **AC-14:** **Dado** un IMSI/MSISDN, **cuando** se serializa, **entonces** aparece enmascarado y con hash con clave.
     - *Verification Test:* `apps/backend/tests/v32/test_sigint.py`
 
 ### Feature 9: AI Orchestrator y guardrails
 - **REQ-09:** El LLM SHALL ejecutarse tras una allowlist de herramientas, validación JSON Schema y detección de prompt injection; SHALL funcionar con proveedores locales.
-  - [ ] **AC-15:** **Dado** un documento con instrucciones maliciosas, **cuando** se procesa, **entonces** se marca `INJECTION_SUSPECTED` y no se ejecutan herramientas no autorizadas.
+  - [x] **AC-15:** **Dado** un documento con instrucciones maliciosas, **cuando** se procesa, **entonces** se marca `INJECTION_SUSPECTED` y no se ejecutan herramientas no autorizadas.
     - *Verification Test:* `apps/backend/tests/v32/test_ai_orchestrator.py`
-  - [ ] **AC-16:** **Dado** una salida que no cumple el esquema, **cuando** se valida, **entonces** se rechaza sin reintentar infinitamente.
+  - [x] **AC-16:** **Dado** una salida que no cumple el esquema, **cuando** se valida, **entonces** se rechaza sin reintentar infinitamente.
     - *Verification Test:* `apps/backend/tests/v32/test_ai_orchestrator.py`
 
 ### Feature 10: Hybrid RAG / GraphRAG
 - **REQ-10:** Toda respuesta factual SHALL citar evidencias verificables y SHALL abstenerse si no hay evidencia suficiente.
-  - [ ] **AC-17:** **Dado** una consulta sin evidencia, **cuando** se responde, **entonces** `abstained=true` y no se inventan fuentes.
+  - [x] **AC-17:** **Dado** una consulta sin evidencia, **cuando** se responde, **entonces** `abstained=true` y no se inventan fuentes.
     - *Verification Test:* `apps/backend/tests/v32/test_rag.py`
-  - [ ] **AC-18:** **Dado** una respuesta con cita inexistente, **cuando** se verifica, **entonces** se elimina la afirmación o se marca no verificada.
+  - [x] **AC-18:** **Dado** una respuesta con cita inexistente, **cuando** se verifica, **entonces** se elimina la afirmación o se marca no verificada.
     - *Verification Test:* `apps/backend/tests/v32/test_rag.py`
 
 ### Feature 11: Gobierno de datos y privacidad
 - **REQ-11:** La clasificación de un resultado SHALL ser al menos tan restrictiva como la de sus evidencias; los identificadores sensibles SHALL usar hashing con clave.
-  - [ ] **AC-19:** **Dado** evidencias TLP:AMBER y TLP:RED, **cuando** se fusionan, **entonces** el resultado es TLP:RED.
+  - [x] **AC-19:** **Dado** evidencias TLP:AMBER y TLP:RED, **cuando** se fusionan, **entonces** el resultado es TLP:RED.
     - *Verification Test:* `apps/backend/tests/v32/test_governance.py`
-  - [ ] **AC-20:** **Dado** un teléfono, **cuando** se pseudonimiza, **entonces** el hash sin clave no coincide y el hash con clave sí.
+  - [x] **AC-20:** **Dado** un teléfono, **cuando** se pseudonimiza, **entonces** el hash sin clave no coincide y el hash con clave sí.
     - *Verification Test:* `apps/backend/tests/v32/test_governance.py`
 
 ### Feature 12: Reporting e interoperabilidad
 - **REQ-12:** Un informe SHALL ser reproducible e incluir manifiesto de fuentes, versiones y evidencias; STIX 2.1 SHALL exportar bundle válido.
-  - [ ] **AC-21:** **Dado** un análisis, **cuando** se genera el informe, **entonces** incluye secciones obligatorias y manifiesto con SHA-256.
+  - [x] **AC-21:** **Dado** un análisis, **cuando** se genera el informe, **entonces** incluye secciones obligatorias y manifiesto con SHA-256.
     - *Verification Test:* `apps/backend/tests/v32/test_reporting.py`
-  - [ ] **AC-22:** **Dado** un grafo, **cuando** se exporta a STIX 2.1, **entonces** el bundle tiene `type=bundle` y objetos con `id` STIX.
+  - [x] **AC-22:** **Dado** un grafo, **cuando** se exporta a STIX 2.1, **entonces** el bundle tiene `type=bundle` y objetos con `id` STIX.
     - *Verification Test:* `apps/backend/tests/v32/test_interop.py`
 
 ### Feature 13: Intelligence Command Center
 - **REQ-13:** Las vistas SHALL implementar loading, empty y error, ser responsive (375/768/1440) y accesibles (WCAG AA).
-  - [ ] **AC-23:** **Dado** una vista sin datos, **cuando** carga, **entonces** muestra empty state con CTA.
+  - [x] **AC-23:** **Dado** una vista sin datos, **cuando** carga, **entonces** muestra empty state con CTA.
     - *Verification Test:* `apps/frontend/src/components/**/*.test.tsx` (Vitest)
-  - [ ] **AC-24:** **Dado** teclado, **cuando** se navega, **entonces** el foco es visible y no hay scroll horizontal a 375px.
+  - [x] **AC-24:** **Dado** teclado, **cuando** se navega, **entonces** el foco es visible y no hay scroll horizontal a 375px.
     - *Verification Test:* `apps/frontend/e2e/**` (Playwright)
 
 ---
