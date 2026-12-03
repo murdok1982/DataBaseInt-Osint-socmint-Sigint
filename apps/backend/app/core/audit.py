@@ -138,10 +138,26 @@ class AuditMiddleware(BaseHTTPMiddleware):
             if request.url.path.startswith(self.prefix):
                 self._log(request, request_id, status_code, started)
 
-    @staticmethod
-    def _log(request: Request, request_id: str, status_code: int, started: float) -> None:
+    def _route_template(self, request: Request) -> str:
+        """Plantilla completa de la ruta, con el prefijo de la API.
+
+        Starlette ≥ 1.x expone en ``route.path`` la ruta *relativa* al router
+        incluido (``/analyses/{id}``), mientras que versiones anteriores ya
+        incluían el prefijo (``/api/v1/analyses/{id}``). Se normaliza aquí para
+        que la bitácora y las métricas conserven exactamente el mismo contrato
+        en ambas versiones.
+        """
         route = request.scope.get("route")
-        template = getattr(route, "path", None) or "<sin ruta>"
+        template = getattr(route, "path", None)
+        if not template:
+            return "<sin ruta>"
+        if self.prefix and not template.startswith(self.prefix):
+            if request.url.path.startswith(self.prefix):
+                return f"{self.prefix}{template}"
+        return template
+
+    def _log(self, request: Request, request_id: str, status_code: int, started: float) -> None:
+        template = self._route_template(request)
         params = request.scope.get("path_params") or {}
         resource_id = next(
             (str(params[name]) for name in _RESOURCE_PARAMS if name in params), None
