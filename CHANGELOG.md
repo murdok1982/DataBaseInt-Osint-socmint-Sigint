@@ -38,9 +38,8 @@ precedida de su spec y sellada en `contracts/SEAL.md`.
 - **CI/seguridad**: FastAPI 0.165.1 + Starlette 1.10.0 (sin CVEs conocidas);
   auditoría SDD con dependencias; `pglast` y validación estricta de contratos;
   normalización de `route.path` en auditoría/métricas.
-- **Pruebas**: backend 592 passed + 24 skipped (Docker); frontend 81 unit + 11 e2e passed;
-  `tsc`, lint y build verdes; auditoría SDD 15/15; contratos 3/5 local (2
-  requieren Node) y 5/5 en CI con Node.
+- **Pruebas**: backend 592 passed + 24 skipped (Docker); frontend 81 unit + 11 e2e passed (WCAG 2.2 AA);
+  `tsc`, lint y build verdes; auditoría SDD 15/15; contratos 5/5 con Node 22 y `pglast`.
 
 ### v3.1.0 — multi-INT, custodia y aprobación (2026-10-26)
 - **Contrato v3.1.0 (provisional)**: `openapi.yaml` con 38 `operationId`;
