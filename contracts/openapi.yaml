@@ -1,10 +1,10 @@
 openapi: 3.1.0
 info:
   title: OSINT Nexus API
-  version: 3.1.0
+  version: 3.2.0
   description: >
     Contrato compartido Backend (FastAPI) ↔ Frontend (React) ↔ Informant Agent.
-    Deriva de SPEC-01/02/03/04 v3.1 y SPEC-06. Estado: SELLADO v3.1.0 (2026-10-26).
+    Deriva de SPEC-01/02/03/04 v3.1 y SPEC-06. Estado: SELLADO PROVISIONAL v3.2.0 (2026-12-03).
     Autenticación: JWT Bearer (humanos) o API Key M2M (AI_INFORMANT).
     Toda respuesta incluye la cabecera X-Request-ID (SPEC-06 §1.3).
   license:
@@ -36,6 +36,18 @@ tags:
     description: Cuarentena y aprobación humana de propuestas de agentes
   - name: evidence
     description: Inspector y verificación de la cadena de custodia
+  - name: missions
+    description: DIRECTOR_CELL — misiones, PIR/EEI, tasking y auditoría
+  - name: sources
+    description: Source Intelligence — calidad e independencia de fuentes
+  - name: fusion
+    description: ATENEA — correlación multi-INT con revisión humana
+  - name: sigint
+    description: Telemetría SIGINT autorizada, enmascarada y sin interceptación
+  - name: rag
+    description: Hybrid RAG / GraphRAG con citas verificadas y abstención
+  - name: agents
+    description: Perfiles de agentes, allowlist y presupuesto
   - name: system
     description: Salud y metadatos del servicio
 
@@ -706,6 +718,346 @@ paths:
               schema: { $ref: '#/components/schemas/EvidenceVerification' }
         '404': { $ref: '#/components/responses/NotFound' }
 
+  /missions:
+    get:
+      tags: [missions]
+      operationId: listMissions
+      summary: Lista misiones con su estado (VIEWER+)
+      parameters:
+        - { name: state, in: query, schema: { $ref: '#/components/schemas/MissionState' } }
+        - { name: limit, in: query, schema: { type: integer, default: 100, minimum: 1, maximum: 500 } }
+      responses:
+        '200':
+          description: Misiones visibles
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    post:
+      tags: [missions]
+      operationId: createMission
+      summary: Crea una misión en DRAFT (ANALYST+)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/MissionCreate' }
+      responses:
+        '201':
+          description: Misión creada
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+
+  /missions/{mission_id}:
+    get:
+      tags: [missions]
+      operationId: getMission
+      summary: Obtiene una misión (VIEWER+)
+      parameters:
+        - { name: mission_id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Misión
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /missions/{mission_id}/transition:
+    post:
+      tags: [missions]
+      operationId: transitionMission
+      summary: Aplica una transición de estado auditada (ANALYST+)
+      parameters:
+        - { name: mission_id, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/MissionTransition' }
+      responses:
+        '200':
+          description: Misión actualizada
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+
+  /missions/{mission_id}/tasks:
+    get:
+      tags: [missions]
+      operationId: listMissionTasks
+      summary: Lista tareas de la misión (VIEWER+)
+      parameters:
+        - { name: mission_id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Tareas
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    post:
+      tags: [missions]
+      operationId: scheduleMissionTask
+      summary: Encola una tarea en una misión ACTIVE (ANALYST+)
+      parameters:
+        - { name: mission_id, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/MissionTaskCreate' }
+      responses:
+        '201':
+          description: Tarea encolada
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+
+  /missions/{mission_id}/audit:
+    get:
+      tags: [missions]
+      operationId: listMissionAudit
+      summary: Auditoría de la misión (ANALYST+)
+      parameters:
+        - { name: mission_id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Eventos auditados
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /sources/evaluate:
+    post:
+      tags: [sources]
+      operationId: evaluateSources
+      summary: Evalúa calidad e independencia de fuentes (ANALYST+)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/SourceEvaluationRequest' }
+      responses:
+        '200':
+          description: Calidad e independencia
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+
+  /sources:
+    get:
+      tags: [sources]
+      operationId: listSources
+      summary: Lista el registro de fuentes (VIEWER+)
+      parameters:
+        - { name: available, in: query, schema: { type: boolean } }
+      responses:
+        '200':
+          description: Fuentes
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+
+  /fusion/correlate:
+    post:
+      tags: [fusion]
+      operationId: correlateObservations
+      summary: Correlación multi-INT con candidatos y revisión humana (ANALYST+)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CorrelationRequest' }
+      responses:
+        '200':
+          description: Candidatos de correlación (confidence null)
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+
+  /sigint/events:
+    post:
+      tags: [sigint]
+      operationId: ingestSigintEvent
+      summary: Ingesta telemetría SIGINT autorizada y pseudonimizada (ANALYST+)
+      description: >
+        Solo sensores propios/autorizados. Rechaza contenido de comunicaciones
+        privadas y devuelve el selector enmascarado; nunca el valor en claro.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/SigintEventIn' }
+      responses:
+        '201':
+          description: Evento normalizado
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+
+  /sigint/sensors:
+    get:
+      tags: [sigint]
+      operationId: listSigintSensors
+      summary: Lista sensores y su autorización (VIEWER+)
+      responses:
+        '200':
+          description: Sensores
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+
+  /rag/answer:
+    post:
+      tags: [rag]
+      operationId: answerRag
+      summary: Respuesta híbrida RAG con citas verificadas o abstención (VIEWER+)
+      description: >
+        Aplica el clearance del rol, filtra por misión/TLP y verifica cada cita.
+        Si no hay evidencia suficiente, responde abstained=true.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/RagQuery' }
+      responses:
+        '200':
+          description: Respuesta fundamentada
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+
+  /reports/generate:
+    post:
+      tags: [reports]
+      operationId: generateReport
+      summary: Genera un informe reproducible con manifiesto (ANALYST+)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ReportRequest' }
+      responses:
+        '201':
+          description: Informe y Markdown
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+
+  /agents:
+    get:
+      tags: [agents]
+      operationId: listAgentProfiles
+      summary: Lista perfiles de agentes y su allowlist (ADMIN)
+      responses:
+        '200':
+          description: Perfiles
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+
+  /evidence/vault:
+    get:
+      tags: [evidence]
+      operationId: listVaultEvidence
+      summary: Lista evidencia del vault y verifica la cadena (VIEWER+)
+      parameters:
+        - { name: mission_id, in: query, schema: { type: string } }
+        - { name: limit, in: query, schema: { type: integer, default: 100, minimum: 1, maximum: 500 } }
+      responses:
+        '200':
+          description: Registros y estado de la cadena
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    post:
+      tags: [evidence]
+      operationId: appendEvidence
+      summary: Añade evidencia al vault append-only (ANALYST+)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/EvidenceAppend' }
+      responses:
+        '201':
+          description: Eslabón sellado
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '413': { $ref: '#/components/responses/PayloadTooLarge' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+
+  /evidence/manifests:
+    post:
+      tags: [evidence]
+      operationId: createEvidenceManifest
+      summary: Firma un manifiesto HMAC de evidencias (ANALYST+)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ManifestRequest' }
+      responses:
+        '201':
+          description: Manifiesto firmado
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+
   /info:
     get:
       tags: [system]
@@ -736,6 +1088,226 @@ components:
       description: API Key M2M del Informante IA (AI_INFORMANT)
 
   schemas:
+    MissionState:
+      type: string
+      enum: [DRAFT, APPROVED, ACTIVE, PAUSED, COMPLETED, CANCELLED, ARCHIVED]
+
+    MissionCreate:
+      type: object
+      additionalProperties: false
+      required: [name, purpose, legal_basis]
+      properties:
+        name: { type: string, minLength: 3, maxLength: 200 }
+        purpose: { type: string, minLength: 10, maxLength: 2000 }
+        legal_basis: { type: string, minLength: 5, maxLength: 2000 }
+        tlp: { type: string, enum: [TLP:CLEAR, TLP:GREEN, TLP:AMBER, TLP:AMBER+STRICT, TLP:RED] }
+        priority: { type: integer, minimum: 1, maximum: 5, default: 3 }
+        pir: { type: array, items: { type: string }, maxItems: 100 }
+        eei: { type: array, items: { type: string }, maxItems: 100 }
+
+    MissionTransition:
+      type: object
+      additionalProperties: false
+      required: [target, reason]
+      properties:
+        target: { $ref: '#/components/schemas/MissionState' }
+        reason: { type: string, minLength: 5, maxLength: 1000 }
+
+    MissionTaskCreate:
+      type: object
+      additionalProperties: false
+      required: [name]
+      properties:
+        name: { type: string, minLength: 2, maxLength: 200 }
+        payload: { type: object, additionalProperties: true }
+        priority: { type: integer, minimum: 1, maximum: 5, default: 3 }
+        max_attempts: { type: integer, minimum: 1, maximum: 10, default: 3 }
+        timeout_s: { type: number, exclusiveMinimum: 0, maximum: 3600, default: 60 }
+        idempotency_key: { type: string, maxLength: 200 }
+
+    SourceIn:
+      type: object
+      additionalProperties: false
+      required: [source_id, name, category, reliability, independence_key, last_validated_at, terms_of_use]
+      properties:
+        source_id: { type: string, minLength: 1, maxLength: 100 }
+        name: { type: string, minLength: 1, maxLength: 200 }
+        category: { type: string, enum: [OSINT, SOCMINT, HUMINT, SIGINT, GEOINT, TECHINT, FININT, MIXED] }
+        reliability: { type: string, pattern: '^[A-Fa-f]$' }
+        independence_key: { type: string, minLength: 1, maxLength: 200 }
+        last_validated_at: { type: string, format: date-time }
+        terms_of_use: { type: string, minLength: 1, maxLength: 2000 }
+        acquisition_method: { type: string, default: manual, maxLength: 100 }
+        expected_freshness_days: { type: integer, minimum: 1, maximum: 3650, default: 30 }
+        coverage: { type: number, minimum: 0, maximum: 1, default: 0.5 }
+        bias: { type: number, minimum: 0, maximum: 1, default: 0 }
+        available: { type: boolean, default: true }
+        owner_known: { type: boolean, default: false }
+        url: { type: string, maxLength: 2000 }
+
+    ReportReferenceIn:
+      type: object
+      additionalProperties: false
+      required: [report_id, source_id, canonical_content_hash, published_at]
+      properties:
+        report_id: { type: string, minLength: 1, maxLength: 100 }
+        source_id: { type: string, minLength: 1, maxLength: 100 }
+        canonical_content_hash: { type: string, minLength: 8, maxLength: 128 }
+        published_at: { type: string, format: date-time }
+        primary_source_id: { type: string, maxLength: 100 }
+        url: { type: string, maxLength: 2000 }
+
+    SourceEvaluationRequest:
+      type: object
+      additionalProperties: false
+      required: [sources]
+      properties:
+        sources: { type: array, minItems: 1, maxItems: 200, items: { $ref: '#/components/schemas/SourceIn' } }
+        reports: { type: array, maxItems: 2000, items: { $ref: '#/components/schemas/ReportReferenceIn' } }
+        now: { type: string, format: date-time }
+
+    Point:
+      type: object
+      additionalProperties: false
+      required: [lat, lon]
+      properties:
+        lat: { type: number, minimum: -90, maximum: 90 }
+        lon: { type: number, minimum: -180, maximum: 180 }
+
+    ObservationIn:
+      type: object
+      additionalProperties: false
+      required: [observation_id, discipline, observed_at]
+      properties:
+        observation_id: { type: string, minLength: 1, maxLength: 100 }
+        discipline: { type: string, enum: [OSINT, SOCMINT, SIGINT, HUMINT, TECHINT, FININT, GEOINT, MIXED] }
+        observed_at: { type: string, format: date-time }
+        entity_id: { type: string, maxLength: 100 }
+        selectors: { type: array, maxItems: 50, items: { type: string } }
+        point: { $ref: '#/components/schemas/Point' }
+        precision_m: { type: number, minimum: 0, maximum: 1000000 }
+        tlp: { type: string, enum: [TLP:CLEAR, TLP:GREEN, TLP:AMBER, TLP:AMBER+STRICT, TLP:RED] }
+        evidence_ids: { type: array, maxItems: 100, items: { type: string } }
+        attributes: { type: object, additionalProperties: true }
+        summary: { type: string, maxLength: 1000 }
+
+    CorrelationRequest:
+      type: object
+      additionalProperties: false
+      required: [observations]
+      properties:
+        observations: { type: array, minItems: 2, maxItems: 200, items: { $ref: '#/components/schemas/ObservationIn' } }
+        window_seconds: { type: number, minimum: 0, maximum: 2592000, default: 300 }
+        max_distance_m: { type: number, minimum: 0, maximum: 1000000, default: 500 }
+        min_disciplines: { type: integer, minimum: 2, maximum: 5, default: 2 }
+        limit: { type: integer, minimum: 1, maximum: 500, default: 100 }
+
+    SigintEventIn:
+      type: object
+      additionalProperties: false
+      required: [sensor_id, observable_type, value, mission_id, purpose]
+      properties:
+        sensor_id: { type: string, minLength: 1, maxLength: 100 }
+        observable_type: { type: string, enum: [IMSI, IMEI, ICCID, MSISDN, MAC_ADDRESS, DEVICE_FINGERPRINT, COORDINATE, RF_EVENT, SENSOR_EVENT] }
+        value: { type: string, minLength: 1, maxLength: 500 }
+        mission_id: { type: string, minLength: 1, maxLength: 100 }
+        purpose: { type: string, minLength: 10, maxLength: 1000 }
+        observed_at: { type: string, format: date-time }
+        point: { $ref: '#/components/schemas/Point' }
+        precision_m: { type: number, minimum: 0, maximum: 1000000 }
+        tlp: { type: string, enum: [TLP:CLEAR, TLP:GREEN, TLP:AMBER, TLP:AMBER+STRICT, TLP:RED] }
+        metadata: { type: object, additionalProperties: true }
+        evidence_id: { type: string, maxLength: 100 }
+
+    RagQuery:
+      type: object
+      additionalProperties: false
+      required: [query]
+      properties:
+        query: { type: string, minLength: 3, maxLength: 2000 }
+        mission_id: { type: string, maxLength: 100 }
+        as_of: { type: string, format: date-time }
+        top_k: { type: integer, minimum: 1, maximum: 50, default: 5 }
+        embedding: { type: array, maxItems: 4096, items: { type: number } }
+        metadata_filter: { type: object, additionalProperties: true }
+
+    KeyJudgmentIn:
+      type: object
+      additionalProperties: false
+      required: [text, assertion_type]
+      properties:
+        text: { type: string, minLength: 3, maxLength: 2000 }
+        assertion_type: { type: string, enum: [FACT, INFERENCE, HYPOTHESIS, ANALYST_VERIFIED, RECOMMENDATION, GAP] }
+        evidence_ids: { type: array, maxItems: 100, items: { type: string } }
+        confidence_note: { type: string, maxLength: 500 }
+
+    EvidenceEntryIn:
+      type: object
+      additionalProperties: false
+      required: [evidence_id, sha256]
+      properties:
+        evidence_id: { type: string, minLength: 1, maxLength: 100 }
+        sha256: { type: string, pattern: '^[a-fA-F0-9]{64}$' }
+        tlp: { type: string, enum: [TLP:CLEAR, TLP:GREEN, TLP:AMBER, TLP:AMBER+STRICT, TLP:RED] }
+        kind: { type: string, maxLength: 50 }
+
+    SourceEntryIn:
+      type: object
+      additionalProperties: false
+      required: [source_id, name]
+      properties:
+        source_id: { type: string, minLength: 1, maxLength: 100 }
+        name: { type: string, minLength: 1, maxLength: 200 }
+        reliability: { type: string, pattern: '^[A-Fa-f]$' }
+        independence_key: { type: string, maxLength: 200 }
+
+    ReportRequest:
+      type: object
+      additionalProperties: false
+      required: [title, mission_id, executive_summary, scope, methodology]
+      properties:
+        title: { type: string, minLength: 3, maxLength: 300 }
+        mission_id: { type: string, minLength: 1, maxLength: 100 }
+        executive_summary: { type: string, minLength: 10, maxLength: 10000 }
+        scope: { type: string, minLength: 5, maxLength: 5000 }
+        methodology: { type: string, minLength: 5, maxLength: 5000 }
+        key_judgments: { type: array, maxItems: 200, items: { $ref: '#/components/schemas/KeyJudgmentIn' } }
+        findings: { type: array, maxItems: 200, items: { type: string } }
+        relationships: { type: array, maxItems: 200, items: { type: string } }
+        contradictions: { type: array, maxItems: 200, items: { type: string } }
+        alternative_hypotheses: { type: array, maxItems: 200, items: { type: string } }
+        limitations: { type: array, maxItems: 200, items: { type: string } }
+        intelligence_gaps: { type: array, maxItems: 200, items: { type: string } }
+        recommendations: { type: array, maxItems: 200, items: { type: string } }
+        evidence: { type: array, maxItems: 1000, items: { $ref: '#/components/schemas/EvidenceEntryIn' } }
+        sources: { type: array, maxItems: 500, items: { $ref: '#/components/schemas/SourceEntryIn' } }
+        model_versions: { type: object, additionalProperties: { type: string } }
+        tlp: { type: string, enum: [TLP:CLEAR, TLP:GREEN, TLP:AMBER, TLP:AMBER+STRICT, TLP:RED] }
+        generated_at: { type: string, format: date-time }
+
+    EvidenceAppend:
+      type: object
+      additionalProperties: false
+      required: [mission_id, content_base64]
+      properties:
+        mission_id: { type: string, minLength: 1, maxLength: 100 }
+        kind: { type: string, maxLength: 50 }
+        source_id: { type: string, maxLength: 100 }
+        tlp: { type: string, enum: [TLP:CLEAR, TLP:GREEN, TLP:AMBER, TLP:AMBER+STRICT, TLP:RED] }
+        mime_type: { type: string, maxLength: 200 }
+        content_base64: { type: string, minLength: 1 }
+        metadata: { type: object, additionalProperties: true }
+        supporting_evidence_ids: { type: array, maxItems: 100, items: { type: string } }
+
+    ManifestRequest:
+      type: object
+      additionalProperties: false
+      required: [mission_id, evidence_ids]
+      properties:
+        mission_id: { type: string, minLength: 1, maxLength: 100 }
+        evidence_ids: { type: array, minItems: 1, maxItems: 1000, items: { type: string } }
+        model_versions: { type: object, additionalProperties: { type: string } }
+
     EntityLabel:
       type: string
       enum: [Person, Organization, CyberAsset, Location, Event, Report, Analysis, IntelRequirement, CoherenceAlert]
