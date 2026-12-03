@@ -4,13 +4,14 @@
 
 **Plataforma de inteligencia de fuentes abiertas con grafo de conocimiento, ingesta NLP y coherencia Humano–IA.**
 
-[![Metodología](https://img.shields.io/badge/metodolog%C3%ADa-SDD%20v3.1-1f6feb?style=flat-square)](SPEC.md)
-[![Contratos](https://img.shields.io/badge/contratos-v3.1.0%20provisional-0e7490?style=flat-square)](contracts/SEAL.md)
-[![Auditoría](https://img.shields.io/badge/auditor%C3%ADa%20SDD-15%2F15-16a34a?style=flat-square)](.antigravity/audit/2026-10-26-sdd-v3.1.md)
-[![Backend](https://img.shields.io/badge/backend-478%20tests-16a34a?style=flat-square)](apps/backend)
+[![Metodología](https://img.shields.io/badge/metodolog%C3%ADa-SDD%20v3.2-1f6feb?style=flat-square)](SPEC.md)
+[![Contratos](https://img.shields.io/badge/contratos-v3.2.0%20provisional-0e7490?style=flat-square)](contracts/SEAL.md)
+[![Auditoría](https://img.shields.io/badge/auditor%C3%ADa%20SDD-15%2F15-16a34a?style=flat-square)](docs/audit/SDD_CONSISTENCY.md)
+[![Backend](https://img.shields.io/badge/backend-592%20tests-16a34a?style=flat-square)](apps/backend)
+[![Frontend](https://img.shields.io/badge/frontend-81%20tests-16a34a?style=flat-square)](apps/frontend)
 [![Informant](https://img.shields.io/badge/informant--agent-36%20tests-16a34a?style=flat-square)](apps/informant-agent)
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.136.1-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.165.1-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![Next.js](https://img.shields.io/badge/Next.js-15.5.28-000000?style=flat-square&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
 [![Neo4j](https://img.shields.io/badge/Neo4j-5-4581C3?style=flat-square&logo=neo4j&logoColor=white)](https://neo4j.com/)
 [![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square&logo=docker&logoColor=white)](deploy/docker-compose.prod.yml)
@@ -27,6 +28,17 @@
 > sellado, **gana el contrato**: se corrige el código o se abre una nueva spec y
 > se re-sella. Ningún agente escribe `/apps` o `/deploy` sin una spec que lo
 > autorice.
+
+> **v3.2 en desarrollo — multi-INT, evidencia y gobierno.** La plataforma añade
+> DIRECTOR_CELL, Source Intelligence, fusión multi-INT/ATENEA, Entity Resolution
+> v4, SIGINT restringido, orquestador IA con guardrails, Hybrid RAG/GraphRAG,
+> Evidence Vault con hash chain, gobierno TLP/PII, informes reproducibles,
+> STIX 2.1/ATT&CK/GeoJSON y un **Intelligence Command Center** de 12 vistas.
+> El contrato v3.2.0 está **sellado provisionalmente** y no autoriza despliegue
+> ni cutover. Neo4j sigue siendo el backend por defecto; PostgreSQL/PostGIS es el
+> objetivo pendiente de dual-write y rollback. Ver
+> [`specs/SPEC-05-V3.2-PLATFORM.md`](specs/SPEC-05-V3.2-PLATFORM.md) y
+> [`.factory/TASKS.md`](.factory/TASKS.md).
 
 > **v3.1 en desarrollo — multi-INT, custodia y aprobación.** Las specs
 > `SPEC-01`…`SPEC-04` fueron aprobadas el 2026-10-26. La API v3.1 añade

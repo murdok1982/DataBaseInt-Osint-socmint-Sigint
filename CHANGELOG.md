@@ -6,6 +6,42 @@ precedida de su spec y sellada en `contracts/SEAL.md`.
 
 ## [Sin publicar]
 
+### v3.2.0 — evidencia, gobierno y Command Center (2026-12-03)
+- **Contrato v3.2.0 (provisional)**: `openapi.yaml` con **56 `operationId`**
+  (55 HTTP + WebSocket) y 18 rutas aditivas para misiones, fuentes, fusión,
+  SIGINT, RAG, informes, agentes y Evidence Vault. Re-sellado en `SEAL.md`.
+- **Evidence Vault** (`services/evidence_vault`): SHA-256, hash chain, ledger
+  append-only, manifiestos HMAC, checkpoints y detección de manipulación/
+  truncamiento. La clave de firma queda fuera del almacenamiento.
+- **DIRECTOR_CELL** (`services/missions`): máquina de estados, scheduler con
+  idempotencia, backoff, timeouts, DLQ, cancelación, recuperación y circuit breaker.
+- **Source Intelligence** (`services/sources`): independencia, republicaciones,
+  frescura, sesgo, cobertura y puntuación multicomponente.
+- **ATENEA** (`services/fusion`): Almirantazgo `[A-F][1-6]` por aserción,
+  correlación temporal/espacial/entidad y candidatos con revisión humana.
+- **Entity Resolution v4**: señales ponderadas, contradicciones, incertidumbre y
+  abstención; nunca fusión automática por alias débil.
+- **SIGINT restringido** (`services/sigint`): sensores autorizados, policy engine
+  fail-closed, enmascarado/pseudonimización HMAC, rechazo de contenido privado y
+  correlación con datos sintéticos sin declarar posiciones exactas.
+- **AI Orchestrator** (`services/ai`): proveedores local/Ollama/OpenAI-compatible,
+  12 perfiles, allowlist, JSON Schema, presupuesto, rate limit, detección de
+  prompt injection y benchmark de groundedness/citas/abstención.
+- **Hybrid RAG/GraphRAG** (`services/rag`): BM25 + vector + grafo, filtros
+  TLP/misión/tiempo, citas verificadas y abstención.
+- **Gobierno** (`services/governance`): lattice TLP, propósito/base jurídica,
+  retención con aprobación humana y pseudonimización con clave.
+- **Informes e interoperabilidad**: informe Markdown/JSON reproducible con
+  manifiesto, STIX 2.1, ATT&CK Navigator y GeoJSON con incertidumbre.
+- **Frontend**: 12 vistas del Intelligence Command Center, shell responsive,
+  tokens CSS, estados loading/empty/error y pruebas Vitest.
+- **CI/seguridad**: FastAPI 0.165.1 + Starlette 1.10.0 (sin CVEs conocidas);
+  auditoría SDD con dependencias; `pglast` y validación estricta de contratos;
+  normalización de `route.path` en auditoría/métricas.
+- **Pruebas**: backend 592 passed + 24 skipped (Docker); frontend 81 passed;
+  `tsc`, lint y build verdes; auditoría SDD 15/15; contratos 3/5 local (2
+  requieren Node) y 5/5 en CI con Node.
+
 ### v3.1.0 — multi-INT, custodia y aprobación (2026-10-26)
 - **Contrato v3.1.0 (provisional)**: `openapi.yaml` con 38 `operationId`;
   `v3/hermes-tools.json` con cinco tools; `v3/db-contract-v3.1.sql` con capas
