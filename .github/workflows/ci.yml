@@ -37,9 +37,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Dependencias de auditoría (import de la app + validadores de contrato)
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r apps/backend/requirements-dev.txt
       - name: Auditoría de trazabilidad SDD (12 comprobaciones)
         run: python scripts/audit_sdd.py
       - name: Validación de contratos (JSON Schema, OpenAPI, grafo)
+        env:
+          REQUIRE_CONTRACT_VALIDATORS: "1"
         run: bash scripts/validate-contracts.sh
 
   backend:
