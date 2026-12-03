@@ -4,6 +4,42 @@
 > `/contracts` está congelado:** el código que lo contradiga se corrige, o se
 > abre una nueva spec y un nuevo sello. No se edita en silencio.
 
+## Sello v3.2.0 (2026-12-03) — PROVISIONAL, PENDIENTE DE RATIFICACIÓN HUMANA
+
+**Sellado por:** Orquestador SDD (Software Factory) · **Naturaleza:** aditivo
+**Autorizado por:** ejecución del prompt maestro OSINT NEXUS 3.2 (FASE 0 y tareas no destructivas)
+**Evidencia de validación:** `python scripts/audit_sdd.py` → **15/15**;
+`REQUIRE_CONTRACT_VALIDATORS=1 bash scripts/validate-contracts.sh` → **5/5**;
+suite backend verde; `pip-audit` sin vulnerabilidades conocidas.
+
+> **Aviso:** este sello es **provisional**. No autoriza despliegue productivo ni
+> cutover de datos. Requiere (1) revisión humana de la spec v3.2, (2) workflow
+> `v3-db` verde con Testcontainers/PostGIS y (3) aprobación explícita.
+
+| Contrato | Versión | SHA-256 |
+| :--- | :--- | :--- |
+| `openapi.yaml` | **v3.2.0** | `b982d5e6f9cf6e869f496b29f82a87d1ef697071cd11992ec21e2ec7e9162249` |
+| `v3/hermes-tools.json` | v3.1.0 (sin cambios) | `7b93ff8f58832b951aea187d4d8afde962fc9e91b5af41c9db5fad39bbed9f78` |
+| `v3/db-contract-v3.1.sql` | v3.1.0 (sin cambios) | `3c33e523b279f0ab6a415da9d6a94f7ed0fc2b5fb5b031787a31df465008bb38` |
+| `v3/agent-contracts.json` | v3.0.0 (sin cambios) | `6b10056d7c88feff77a03ebf7d1ed2a673ecfaeca6bdbb8f577c1ba93f87d90f` |
+| `graph-constraints.cypher` | v2.1.0 (sin cambios) | `43ecd30a0529fdfcdfc2bd37b2b378688e53cac51c549c74194a310b04b57363` |
+| `extraction-schema.json` | v2.0.0 (sin cambios) | `7f66c7d866b29bfdab2c762a09b2642f7055716a872c8717a8fc52203050e7f8` |
+
+### Cambios v3.1.0 → v3.2.0
+- `openapi.yaml`: **56** `operationId` (55 HTTP + WebSocket). Dieciocho rutas
+  nuevas: misiones (`createMission`, `listMissions`, `getMission`,
+  `transitionMission`, `scheduleMissionTask`, `listMissionTasks`,
+  `listMissionAudit`), fuentes (`evaluateSources`, `listSources`), fusión
+  (`correlateObservations`), SIGINT (`ingestSigintEvent`, `listSigintSensors`),
+  RAG (`answerRag`), informes (`generateReport`), agentes
+  (`listAgentProfiles`) y Evidence Vault (`appendEvidence`,
+  `listVaultEvidence`, `createEvidenceManifest`).
+- Nuevos esquemas: `MissionCreate`, `MissionTransition`, `MissionTaskCreate`,
+  `SourceEvaluationRequest`, `CorrelationRequest`, `SigintEventIn`, `RagQuery`,
+  `ReportRequest`, `EvidenceAppend`, `ManifestRequest` y auxiliares.
+- Sin cambios en DDL, `hermes-tools.json`, `agent-contracts.json`,
+  `graph-constraints.cypher` ni `extraction-schema.json`.
+
 ## Sello v3.1.0 (2026-10-26) — PROVISIONAL, PENDIENTE DE TESTCONTAINERS
 
 **Sellado por:** Agente 0 (Director de Arquitectura / Orquestador SDD)
