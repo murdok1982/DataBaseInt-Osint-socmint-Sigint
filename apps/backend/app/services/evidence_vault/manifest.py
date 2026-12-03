@@ -107,15 +107,12 @@ class SignedManifest:
     algorithm: str = "HMAC-SHA256"
 
     def to_dict(self) -> dict[str, object]:
-        payload = self.manifest.to_dict()
-        payload.update(
-            {
-                "signature": self.signature,
-                "signer": self.signer,
-                "algorithm": self.algorithm,
-            }
-        )
-        return payload
+        return {
+            "manifest": self.manifest.to_dict(),
+            "signature": self.signature,
+            "signer": self.signer,
+            "algorithm": self.algorithm,
+        }
 
 
 def _signature_material(manifest: Manifest, signer: str) -> bytes:
