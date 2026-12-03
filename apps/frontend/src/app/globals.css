@@ -64,3 +64,10 @@ body {
   outline: 2px solid theme("colors.neon.cyan");
   outline-offset: 2px;
 }
+
+/* v3.2: los textos auxiliares de 10–11 px deben cumplir 4.5:1 sobre el canvas
+ * oscuro. slate-500/600 de Tailwind no llegan; se elevan a slate-400. */
+.text-slate-500,
+.text-slate-600 {
+  color: #94a3b8;
+}
