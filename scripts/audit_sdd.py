@@ -23,6 +23,7 @@ import json
 import pathlib
 import re
 import sys
+from typing import Any
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 CONTRACTS = ROOT / "contracts"
@@ -63,6 +64,22 @@ def check_hashes() -> None:
 
 
 # --- 2/3. Cobertura de operaciones ------------------------------------------
+def _iter_routes(routes: Any) -> Any:
+    """Recorre rutas incluidas de forma recursiva (Starlette ≥ 1.x).
+
+    ``app.routes`` contiene ``_IncludedRouter`` en lugar de las rutas finales;
+    sin esta recursión la auditoría no vería WebSockets ni operaciones incluidas.
+    """
+    for route in routes or ():
+        yield route
+        original = getattr(route, "original_router", None)
+        if original is not None:
+            yield from _iter_routes(getattr(original, "routes", ()))
+        nested = getattr(route, "routes", None)
+        if nested:
+            yield from _iter_routes(nested)
+
+
 def _app_operation_ids() -> tuple[set[str], set[str]]:
     sys.path.insert(0, str(BACKEND))
     from app.main import app  # noqa: WPS433 (import tardío deliberado)
@@ -74,10 +91,10 @@ def _app_operation_ids() -> tuple[set[str], set[str]]:
                 http_ops.add(op["operationId"])
 
     ws_ops: set[str] = set()
-    for route in app.routes:
-        if route.__class__.__name__ == "APIWebSocketRoute":
-            if getattr(route, "name", None):
-                ws_ops.add(route.name)
+    for route in _iter_routes(app.routes):
+        class_name = route.__class__.__name__
+        if "WebSocket" in class_name and getattr(route, "name", None):
+            ws_ops.add(route.name)
     return http_ops, ws_ops
 
 
