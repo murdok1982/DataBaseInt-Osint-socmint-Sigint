@@ -16,6 +16,7 @@
 
 import type { ReactElement } from "react";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 import AnalysisWorkspace from "@/components/analysis/AnalysisWorkspace";
@@ -292,6 +293,12 @@ export default function DashboardPage(): ReactElement {
           </h1>
         </div>
         <div className="flex items-center gap-3">
+          <Link
+            href="/missions"
+            className="rounded border border-neon-cyan/40 px-2 py-1 text-[11px] font-semibold text-neon-cyan transition hover:bg-neon-cyan/10"
+          >
+            Command Center
+          </Link>
           <button
             type="button"
             onClick={() => setReloadToken((token) => token + 1)}
