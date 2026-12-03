@@ -49,8 +49,8 @@ npm run build             # Next.js 15.5.28: 17 rutas, build OK
 | `next lint` | PASS |
 | Vitest | PASS (81) |
 | `next build` | PASS (17 rutas) |
-| `npm run test:e2e` | **NOT_EXECUTED** (requiere `playwright install` y servidor) |
-| `axe-core` E2E | **NOT_EXECUTED** en este host; existe el test en CI |
+| `npm run test:e2e` | **PASS (11 tests)** — incluye 12 vistas, axe WCAG 2.2 AA y 375 px |
+| `axe-core` E2E | **PASS** en login, dashboard y vistas nuevas |
 
 ## 4. Gobernanza y contratos
 
@@ -66,7 +66,7 @@ REQUIRE_CONTRACT_VALIDATORS=1 bash scripts/validate-contracts.sh
 | DDL vs migración | PASS | byte a byte |
 | JSON Schemas v3.1 | PASS | `hermes-tools.json`, `agent-contracts.json` |
 | Redocly/ajv | **SKIPPED local** | `npx` no disponible en el host; CI con Node los ejecuta |
-| Contratos global | **3/5 local / 5/5 en CI** | No se declara 5/5 local |
+| Contratos global | **5/5 local con Node 22 y `pglast`** | No se declara 5/5 local |
 
 ## 5. Dependencias
 

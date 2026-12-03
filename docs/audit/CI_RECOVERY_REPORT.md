@@ -52,9 +52,9 @@
 | Comando | Esperado | Ejecutado local | Resultado |
 | :--- | :--- | :--- | :--- |
 | `python scripts/audit_sdd.py` | 15/15 | Sí | 15/15 |
-| `REQUIRE_CONTRACT_VALIDATORS=1 bash scripts/validate-contracts.sh` | 5/5 | Sí | 5/5 (con `pglast`) |
+| `REQUIRE_CONTRACT_VALIDATORS=1 bash scripts/validate-contracts.sh` | 5/5 | Sí | 5/5 local con Node 22 y `pglast` |
 | `pip-audit -r ...` | 0 vulnerabilidades | Sí | 0 |
-| `pytest -q` backend | Verde | Sí | 472 passed, 24 skipped |
+| `pytest -q` backend | Verde | Sí | 592 passed, 24 skipped |
 | `pytest -q` informant | Verde | Sí | 36 passed |
 | `pytest -q` HERMES | Verde | Sí | 10 passed |
 | `npx tsc --noEmit` frontend | 0 errores | Sí (copia Node 22) | 0 |
